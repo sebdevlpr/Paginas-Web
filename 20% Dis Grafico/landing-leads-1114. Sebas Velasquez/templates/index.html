@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Curso de IA y Programación | Registro</title>
+    
+    <meta name="description" content="Inscríbete en el curso de programación e Inteligencia Artificial 1114. Aprende desde cero y asegura tu futuro laboral hoy.">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Domina la Inteligencia Artificial desde Cero</h1>
+    
+    <img src="{{ url_for('static', filename='banner.jpg') }}" alt="Banner promocional del curso de programación e Inteligencia Artificial">
+</header>
+<main>
+    <p>Curso de programación 1114 — inscríbete y te contactamos.</p>
+    
+    <form action="/enviar" method="POST">
+        <input type="hidden" name="version" value="{{ version }}">
+
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" required>
+        
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" name="correo" required>
+        
+        <label for="interes">¿Qué te interesa aprender?</label>
+        <input type="text" id="interes" name="interes">
+        
+        {% if version == "b" %}
+            <button type="submit">Reserva tu cupo gratis</button>
+        {% else %}
+            <button type="submit">Enviar</button>
+        {% endif %}
+    </form>
+</main>
+</body>
+</html>
